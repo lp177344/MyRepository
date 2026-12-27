@@ -13,13 +13,11 @@ def search():
 
     cursor.execute("CREATE TABLE users (username TEXT)")
 
-    # Intentional SQL injection vulnerability
-    cursor.execute(
-        f"SELECT * FROM users WHERE username = '{username}'"
-    )
+    cursor.execute("SELECT * FROM users WHERE username = ?", (username,))
 
     return str(cursor.fetchall())
 
 
 if __name__ == "__main__":
     app.run(debug=False)
+ 
